@@ -19,7 +19,7 @@ python forest_algorithm.py --n 128 --k 500
 ```
 Output: grid_summary_ntips128_1_k500_sorted.tsv and grid_summary_ntips128_2_k500_sorted.tsv files.
 
-**To reconstruct a tree or forest from your own data, use the [getforest branch](https://github.com/lanl/distphylo/tree/getforest).**
+# **To reconstruct a tree or forest from your own data, use the [getforest branch](https://github.com/lanl/distphylo/tree/getforest).**
 It accepts an aligned FASTA file or a precomputed distance matrix and writes the forest output in Newick format. The `main` branch contains the simulation and benchmarking workflow used in the paper.
 
 
