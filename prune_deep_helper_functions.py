@@ -109,27 +109,56 @@ def mini_contractor(component, distance_matrix, leaves, M, tau, printout = 0):
 
 
 #Extender, 'graph' is the forest component 
+# def extender(graph, bipartitions, leaves, distance_matrix, printout=0):
+#     extended_bipartitions = []
+#     for psi_u, psi_v in bipartitions:
+#         #remove only cross edges 
+#         K = graph.copy()
+#         K.remove_edges_from(
+#             (a, b) for a in psi_u for b in psi_v if K.has_edge(a, b)
+#         )
+#         # extend by connectivity: every remaining leaf connects to exactly one side 
+#         ext_u, ext_v = set(), set()
+#         for comp in nx.connected_components(K):
+#             comp = set(comp)
+#             if comp & psi_u:
+#                 ext_u |= comp
+#             elif comp & psi_v:
+#                 ext_v |= comp
+#             else:
+#                 pass
+#         extended_bipartitions.append((ext_u, ext_v))
+#     return extended_bipartitions
 def extender(graph, bipartitions, leaves, distance_matrix, printout=0):
     extended_bipartitions = []
+
     for psi_u, psi_v in bipartitions:
-        #remove only cross edges 
+        # Start from the original graph for each bipartition.
         K = graph.copy()
         K.remove_edges_from(
             (a, b) for a in psi_u for b in psi_v if K.has_edge(a, b)
         )
-        # extend by connectivity: every remaining leaf connects to exactly one side 
-        ext_u, ext_v = set(), set()
-        for comp in nx.connected_components(K):
-            comp = set(comp)
-            if comp & psi_u:
-                ext_u |= comp
-            elif comp & psi_v:
-                ext_v |= comp
-            else:
-                pass
-        extended_bipartitions.append((ext_u, ext_v))
-    return extended_bipartitions
 
+        ext_u, ext_v = set(psi_u), set(psi_v)
+        valid = True
+
+        for comp in nx.connected_components(K):
+            touches_u = not comp.isdisjoint(psi_u)
+            touches_v = not comp.isdisjoint(psi_v)
+
+            if touches_u == touches_v:  # Both True or both False
+                valid = False
+                break
+
+            if touches_u:
+                ext_u.update(comp)
+            else:
+                ext_v.update(comp)
+
+        if valid:
+            extended_bipartitions.append((ext_u, ext_v))
+
+    return extended_bipartitions
 
 #pass bipartitions, get unique trees
 def get_unique_trees(unique_sorted_tuples, Ntips, runs=10):

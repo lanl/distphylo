@@ -104,7 +104,8 @@ def get_forest_split_check(min_len_true, true_newick_string, nj_tree, true_a, a,
                                 component_subgraph = true_g.subgraph(component)
                                 component_size = len(component_subgraph.nodes())
                                 component_sizes.append(component_size)
-                                leaves_pairs = [(u, v) for u in component_subgraph.nodes() for v in component_subgraph.nodes() if u < v]
+                                #leaves_pairs = [(u, v) for u in component_subgraph.nodes() for v in component_subgraph.nodes() if u < v]
+                                leaves_pairs = component_subgraph.edges()
                                 final_bipartitions = []
 
                                 for leaves in leaves_pairs:
