@@ -1,7 +1,7 @@
 # distphylo
 O# (O4745) Inferring trees from limited data
 
-Reconstruct a complete phylogenetic tree or a forest of disjoint trees from a multiple-sequence alignment.
+Reconstruct a complete phylogenetic tree or a forest of disjoint trees from a multiple-sequence alignment. The `main` branch contains the simulation and benchmarking workflow used in our paper : Kim, A., Lokhov, A. Y., Vuffray, M., Romero-Severson, E., & Goldberg, E. E. (2026). Practical phylogenetic usage of theoretical advances in distance-based tree learning. BMC bioinformatics, 27(1), 186.
 
 Reference:
 
@@ -19,8 +19,8 @@ python forest_algorithm.py --n 128 --k 500
 ```
 Output: grid_summary_ntips128_1_k500_sorted.tsv and grid_summary_ntips128_2_k500_sorted.tsv files.
 
-## To reconstruct a tree or forest from your own data, use the [getforest branch](https://github.com/lanl/distphylo/tree/getforest).
-It accepts an aligned FASTA file or a precomputed distance matrix and writes the forest output in Newick format. The `main` branch contains the simulation and benchmarking workflow used in the paper.
+## To reconstruct a tree or forest from your own data, go to the [getforest branch](https://github.com/lanl/distphylo/tree/getforest).
+It accepts an aligned FASTA file or a precomputed distance matrix and writes the forest output in Newick format. 
 
 
 © 2024. Triad National Security, LLC. All rights reserved.
