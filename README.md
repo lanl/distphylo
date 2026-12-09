@@ -232,7 +232,7 @@ Therefore a custom parameter combination can be supplied on the command line but
 
 ---
 
-## Adaptive lower-tau refinement
+## Adaptive lower-τ refinement
 
 Adaptive τ refinement is used only with the automatic grid. 
 
