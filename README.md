@@ -32,7 +32,7 @@ Pipeline:
 aligned FASTA
     -> JC69 pairwise distance matrix
     -> Neighbor Joining tree
-    -> automatic or user-specified $(M, m, \tau)$ grid
+    -> automatic or user-specified $(M, m, τ)$ grid
     -> Prune-Deep reconstruction
     -> selected Newick tree/forest + grid-search log
 ```
@@ -52,7 +52,7 @@ Pipeline:
 ```text
 precomputed pairwise distance matrix
     -> Neighbor Joining tree
-    -> automatic or user-specified $(M, m, \tau)$ grid
+    -> automatic or user-specified $(M, m, τ)$ grid
     -> Prune-Deep reconstruction
     -> selected Newick tree/forest + grid-search log
 ```
@@ -78,7 +78,7 @@ The program calculates JC69 distances, infers an NJ tree, builds the automatic p
 
 ### Limit $\tau$ refinement
 
-The default maximum is 3 lower-$\tau$ refinement rounds. To allow only one:
+The default maximum is 3 lower-τ refinement rounds. To allow only one:
 
 ```bash
 python prune_deep_forest.py alignments/aln_20tips_k100.fa \
@@ -86,17 +86,11 @@ python prune_deep_forest.py alignments/aln_20tips_k100.fa \
     --tau-refine-rounds 1
 ```
 
-To disable adaptive lower-$\tau$ refinement:
-
-```bash
-python prune_deep_forest.py alignments/aln_20tips_k100.fa \
-    --outdir prune_deep_output_20tips_k100 \
-    --tau-refine-rounds 0
-```
+To disable adaptive lower-τ refinement use --tau-refine-rounds 0.
 
 ### Custom parameter grid
 
-All three options `--$M$`, `--$m$`, and `--$\tau$` must be supplied together.
+All three options `--$M$`, `--$m$`, and `--tau` must be supplied together.
 
 Bracket-list form:
 
@@ -205,7 +199,7 @@ Let the positive internal branch lengths of the NJ tree be $b_1,\ldots,b_r$. The
 
 If the NJ tree has no positive internal branch, the implementation uses one quarter of the 10th percentile of positive pairwise distances as a fallback scale.
 
-**Important:** this is an automatic-search heuristic. The theorem treats $\tau$ as a distance-distortion/error parameter; the NJ-based formula above is not itself a theorem-derived estimator of that error bound.
+**Important:** this is an automatic-search heuristic. The theorem treats τ as a distance-distortion/error parameter; the NJ-based formula above is not itself a theorem-derived estimator of that error bound.
 
 ### 3. NJ chord-depth proxy and m
 
@@ -240,12 +234,12 @@ Therefore a custom parameter combination can be supplied on the command line but
 
 ## Adaptive lower-tau refinement
 
-Adaptive $\tau$ refinement is used only with the automatic grid. 
+Adaptive τ refinement is used only with the automatic grid. 
 
 After the initial grid is evaluated:
 
 1. select the current best split-compatible result;
-2. check whether its $\tau$ is the smallest currently tested value;
+2. check whether its τ is the smallest currently tested value;
 3. if so, add
 
 $$
@@ -262,7 +256,7 @@ Default:
 --tau-refine-rounds 3
 ```
 
-Custom-grid runs do not automatically add smaller $\tau$ values.
+Custom-grid runs do not automatically add smaller τ values.
 
 ---
 
