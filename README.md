@@ -11,9 +11,7 @@ Both scripts infer a Neighbor Joining (NJ) tree to obtain scales for the automat
 
 ## Requirements
 
-Python 3.10+ is recommended.
-
-Required Python packages:
+Python 3.10+ and packages:
 
 ```bash
 pip install numpy networkx biopython
@@ -34,7 +32,7 @@ Pipeline:
 aligned FASTA
     -> JC69 pairwise distance matrix
     -> Neighbor Joining tree
-    -> automatic or user-specified (M, m, tau) grid
+    -> automatic or user-specified $(M, m, \tau)$ grid
     -> Prune-Deep reconstruction
     -> selected Newick tree/forest + grid-search log
 ```
@@ -54,7 +52,7 @@ Pipeline:
 ```text
 precomputed pairwise distance matrix
     -> Neighbor Joining tree
-    -> automatic or user-specified (M, m, tau) grid
+    -> automatic or user-specified $(M, m, \tau)$ grid
     -> Prune-Deep reconstruction
     -> selected Newick tree/forest + grid-search log
 ```
@@ -78,9 +76,9 @@ python prune_deep_forest.py alignments/aln_20tips_k100.fa \
 
 The program calculates JC69 distances, infers an NJ tree, builds the automatic parameter grid, runs Prune-Deep, and selects the most-resolved split-compatible result.
 
-### Limit tau refinement
+### Limit $\tau$ refinement
 
-The default maximum is 3 lower-tau refinement rounds. To allow only one:
+The default maximum is 3 lower-$\tau$ refinement rounds. To allow only one:
 
 ```bash
 python prune_deep_forest.py alignments/aln_20tips_k100.fa \
@@ -88,7 +86,7 @@ python prune_deep_forest.py alignments/aln_20tips_k100.fa \
     --tau-refine-rounds 1
 ```
 
-To disable adaptive lower-tau refinement:
+To disable adaptive lower-$\tau$ refinement:
 
 ```bash
 python prune_deep_forest.py alignments/aln_20tips_k100.fa \
@@ -98,7 +96,7 @@ python prune_deep_forest.py alignments/aln_20tips_k100.fa \
 
 ### Custom parameter grid
 
-All three options `--M`, `--m`, and `--tau` must be supplied together.
+All three options `--$M$`, `--$m$`, and `--$\tau$` must be supplied together.
 
 Bracket-list form:
 
@@ -158,7 +156,7 @@ python prune_deep_forest_distance.py distance_matrix_20tips.tsv \
     --outdir prune_deep_output_distance_20tips
 ```
 
-## Limit tau parameter refinement
+## Limit $\tau$ parameter refinement
 
 ```bash
 python prune_deep_forest_distance.py distance_matrix_20tips.tsv \
@@ -201,7 +199,7 @@ NJ is inferred from the supplied/estimated pairwise distance matrix.
 
 NJ itself does not require JC69; it operates on the distance matrix it receives.
 
-### 2. Tau search scale
+### 2. $\tau$ search scale
 
 Let the positive internal branch lengths of the NJ tree be $b_1,\ldots,b_r$. The automatic center is $\tau_0=\frac{\mathrm{median}(b_1,\ldots,b_r)}{4}.$ The initial values are $\tau=\tau_0\,[0.25,0.5,1,1.5,2].$
 
@@ -242,7 +240,7 @@ Therefore a custom parameter combination can be supplied on the command line but
 
 ## Adaptive lower-tau refinement
 
-Adaptive tau refinement is used only with the automatic grid. 
+Adaptive $\tau$ refinement is used only with the automatic grid. 
 
 After the initial grid is evaluated:
 
@@ -256,7 +254,7 @@ $$
 
 4. generate theorem-valid $(M,m,\tau_{\text{new}})$ combinations;
 5. evaluate them and reselect the best result;
-6. continue until the winner is no longer at the lower tau boundary or the configured `--tau-refine-rounds` limit is reached.
+6. continue until the winner is no longer at the lower $\tau$ boundary or the configured `--tau-refine-rounds` limit is reached.
 
 Default:
 
@@ -264,7 +262,7 @@ Default:
 --tau-refine-rounds 3
 ```
 
-Custom-grid runs do not automatically add smaller tau values.
+Custom-grid runs do not automatically add smaller $\tau$ values.
 
 ---
 
